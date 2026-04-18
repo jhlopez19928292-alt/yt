@@ -3,15 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Playlist → MP3</title>
+  <title>YouTube Playlist MP3</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f0f0f; color: #fff; text-align: center; padding: 50px; }
-    input, button, select { padding: 15px; margin: 10px; font-size: 18px; border-radius: 8px; }
-    input { width: 500px; background: #222; color: white; border: none; }
-    button { background: #ff0000; color: white; border: none; cursor: pointer; }
-    button:hover { background: #cc0000; }
-    .container { max-width: 700px; margin: 0 auto; }
-    h1 { color: #ff0000; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #ff0000;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      max-width: 550px;
+      padding: 15px;
+      font-size: 17px;
+      background: #222;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      margin: 15px 0;
+    }
+    button {
+      background: #ff0000;
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover { background: #e60000; }
+    .alert {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #1f1f1f;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 90%;
+      box-shadow: 0 0 20px rgba(255,0,0,0.3);
+      display: none;
+      text-align: left;
+      z-index: 100;
+    }
   </style>
 </head>
 <body>
@@ -19,31 +64,39 @@
     <h1>🎵 YouTube Playlist MP3 Downloader</h1>
     <p>Pega el enlace de tu playlist de YouTube</p>
     
-    <input type="text" id="url" placeholder="https://www.youtube.com/playlist?list=..." />
+    <input type="text" id="url" placeholder="https://www.youtube.com/playlist?list=PL..." />
+    
     <br>
-    <select id="quality">
-      <option value="best">Mejor calidad (recomendado)</option>
-      <option value="bestaudio">Solo audio (más rápido)</option>
-    </select>
-    <br>
-    <button onclick="download()">⬇️ Descargar Playlist como MP3</button>
+    <button onclick="generarComando()">⬇️ Generar Comando de Descarga</button>
+  </div>
 
-    <p style="margin-top: 30px; font-size: 14px;">
-      Usa <strong>yt-dlp</strong> (la herramienta más potente y actualizada)
-    </p>
+  <!-- Modal -->
+  <div id="modal" class="alert">
+    <h2>✅ Instrucciones</h2>
+    <p>1. Abre tu terminal o CMD</p>
+    <p>2. Copia y pega el siguiente comando:</p>
+    <pre id="comando" style="background:#000; padding:12px; border-radius:8px; overflow-x:auto;"></pre>
+    <p><strong>¡Se descargará toda la playlist en MP3!</strong></p>
+    <button onclick="cerrarModal()" style="background:#333; padding:10px 20px;">Cerrar</button>
   </div>
 
   <script>
-    function download() {
+    function generarComando() {
       const url = document.getElementById('url').value.trim();
+      
       if (!url) {
-        alert("Por favor pega un enlace de playlist");
+        alert("Por favor pega un enlace de playlist de YouTube");
         return;
       }
+
+      const comando = `yt-dlp -x --audio-format mp3 --audio-quality 0 "${url}"`;
       
-      const quality = document.getElementById('quality').value;
-      
-      alert(`✅ Instrucciones:\n\n1. Abre tu terminal / CMD\n2. Pega el siguiente comando:\n\nyt-dlp -x --audio-format mp3 \( {quality === 'bestaudio' ? '--audio-quality 0' : ''} " \){url}"\n\n¡Se descargará toda la playlist en MP3!`);
+      document.getElementById('comando').textContent = comando;
+      document.getElementById('modal').style.display = 'block';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal').style.display = 'none';
     }
   </script>
 </body>
